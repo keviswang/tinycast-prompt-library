@@ -1,0 +1,38 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "tinycast-prompt-library",
+  "title": "Prompt Library",
+  "version": "1.1.0",
+  "type": "module",
+  "description": "Search, preview and paste your local prompt collection in Tinycast.",
+  "icon": "icon.png",
+  "author": "keviswang",
+  "license": "MIT",
+  "private": true,
+  "categories": [
+    "Productivity",
+    "Developer Tools"
+  ],
+  "commands": [
+    {
+      "name": "search-prompts",
+      "title": "Search Prompts",
+      "description": "Search by title, text or tag, and manage your prompt library",
+      "mode": "view"
+    }
+  ],
+  "scripts": {
+    "build": "ray build -e dist -o dist/tinycast-prompt-library",
+    "check": "tsc --noEmit && node --experimental-strip-types --test test/*.test.mjs",
+    "package": "npm run check && npm run build && cp LICENSE dist/tinycast-prompt-library/ && cd dist && zip -X -FS tinycast-prompt-library.zip tinycast-prompt-library/package.json tinycast-prompt-library/search-prompts.js tinycast-prompt-library/assets/icon.png tinycast-prompt-library/LICENSE",
+    "test:runtime": "npm run build && node test/runtime.mjs"
+  },
+  "dependencies": {
+    "@raycast/api": "2.17.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}
